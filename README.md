@@ -23,13 +23,12 @@ Go backend developer • студент Московского Политеха
 ## Стек
 - **Язык:** Go  
 - **Backend:** go-chi, REST, HTTP, gRPC  
-- **Базы данных:** PostgreSQL, SQL, миграции (Goose)  
-- **Асинхронщина:** Kafka  
-- **Инфраструктура:** Docker, Linux 
+- **Базы данных:** PostgreSQL, SQL, миграции goose 
+- **Инфраструктура:** Docker, Linux, Kafka
 - **CI/CD:** GitHub Actions (lint, tests, PR-checks)  
-- **Качество кода:** golangci-lint, unit / integration tests  
 - **Observability:** Prometheus, Grafana, pprof  
 - **Принципы:** SOLID, KISS, DRY  
+- **ИТД:** cleanenv, jwt, golangci-lint, testcontainers-go  
 
 ## 🧩 Проекты
 
@@ -47,6 +46,22 @@ Go backend developer • студент Московского Политеха
 - Настроил CI/CD: GitHub Actions + golangci-lint  
 
 [🔗 Репозиторий](https://github.com/Grisha1Kadetov/service-courier)
+
+### Room Slot Booking Service — сервис бронирования переговорок
+Backend-сервис для бронирования переговорных комнат с ролевой моделью **admin / user**.
+
+**Что реализовано:**
+- регистрация и логин пользователей;
+- создание переговорок и расписания
+- просмотр доступных слотов по комнате и дате
+- создание и отмена бронирований
+- слоты формируются по гибридной схеме:
+  - предгенерация на ближайший диапазон дат
+  - ленивая генерация при запросе, если слоты на день ещё не созданы
+- проект построен по слоям: `handler` / `service` / `repository` / `middleware` / `model`
+- реализованы unit-тесты и E2E сценарий: создание переговорки → создание расписания → создание брони → отмена брони
+
+[🔗 Репозиторий](https://github.com/Grisha1Kadetov/slotbooking/tree/main)
 
 ### BeautyLogs — кастомный линтер для Go
 Линтер, совместимый с **golangci-lint**, написанный с использованием `go/analysis`.
